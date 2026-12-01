@@ -46,6 +46,7 @@ theorem paper_of_formal (h : formal_claim) : paper_claim := by
   exact (AddSubgroup.mem_bot).mp hP
 
 theorem formal_of_paper (h : paper_claim) : formal_claim := by
+  show AddCommGroup.torsion W.Point = ⊥
   rw [eq_bot_iff]
   intro P hP
   rw [AddSubgroup.mem_bot]
