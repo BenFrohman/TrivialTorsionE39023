@@ -1,0 +1,10 @@
+TrivialTorsionE39023: Lean 4 proof that the elliptic curve y^2 + xy + y = x^3 - x^2 - 6x + 12
+(conductor 39023) has trivial rational torsion
+Copyright (c) 2026 Benjamin Stanley Frohman
+
+This product was created by Benjamin Stanley Frohman
+(ORCID https://orcid.org/0009-0006-7068-3718), Independent Researcher, Texas, United States.
+
+The Lean code is licensed under the Apache License, Version 2.0 (see LICENSE).
+If you use this work, please cite it (see CITATION.cff).
+Paper DOI (this version draft): 10.5281/zenodo.24730553

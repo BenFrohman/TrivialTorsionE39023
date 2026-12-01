@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Trivial Rational Torsion for the Elliptic Curve y^2 + xy + y = x^3 - x^2 - 6x + 12: Lean 4 formalization"
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+    affiliation: "Independent Researcher, Texas, United States"
+doi: 10.5281/zenodo.24730553
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/BenFrohman/TrivialTorsionE39023"
+keywords:
+  - elliptic curves
+  - torsion
+  - Lean 4
+  - Mathlib
