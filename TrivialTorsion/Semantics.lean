@@ -41,7 +41,7 @@ theorem formal_claim_holds : formal_claim := torsion_eq_bot
 theorem paper_of_formal (h : formal_claim) : paper_claim := by
   intro P ⟨k, hk, hkP⟩
   have hP : P ∈ AddCommGroup.torsion W.Point :=
-    (AddCommGroup.mem_torsion P).mpr (isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨k, hk, hkP⟩)
+    (AddCommGroup.mem_torsion _ P).mpr (isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨k, hk, hkP⟩)
   rw [h] at hP
   exact (AddSubgroup.mem_bot).mp hP
 
@@ -49,7 +49,7 @@ theorem formal_of_paper (h : paper_claim) : formal_claim := by
   rw [eq_bot_iff]
   intro P hP
   rw [AddSubgroup.mem_bot]
-  exact h P (isOfFinAddOrder_iff_nsmul_eq_zero.mp ((AddCommGroup.mem_torsion P).mp hP))
+  exact h P (isOfFinAddOrder_iff_nsmul_eq_zero.mp ((AddCommGroup.mem_torsion _ P).mp hP))
 
 /-- `formal_claim ↔ paper_claim`, both directions proved from the definitions. -/
 theorem intended_correspondence : formal_claim ↔ paper_claim :=

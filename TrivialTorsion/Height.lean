@@ -83,12 +83,12 @@ def Dpoly (m n : ℤ) : ℤ := 4 * m ^ 3 * n - 3 * m ^ 2 * n ^ 2 - 22 * m * n ^ 
 theorem cast_Apoly (m n : ℤ) (hn : (n : ℚ) ≠ 0) :
     (Apoly m n : ℚ) = (n : ℚ) ^ 4 * (((m : ℚ) / n) ^ 4 + 11 * ((m : ℚ) / n) ^ 2
       - 98 * ((m : ℚ) / n) + 67) := by
-  simp only [Apoly]; push_cast; field_simp; ring
+  simp only [Apoly]; push_cast; field_simp
 
 theorem cast_Dpoly (m n : ℤ) (hn : (n : ℚ) ≠ 0) :
     (Dpoly m n : ℚ) = (n : ℚ) ^ 4 * (4 * ((m : ℚ) / n) ^ 3 - 3 * ((m : ℚ) / n) ^ 2
       - 22 * ((m : ℚ) / n) + 49) := by
-  simp only [Dpoly]; push_cast; field_simp; ring
+  simp only [Dpoly]; push_cast; field_simp
 
 /-! ### Bézout identities and the height inequality -/
 
@@ -127,15 +127,13 @@ theorem cubic_bound (c0 c1 c2 c3 m n M : ℤ) (hm : |m| ≤ M) (hn : |n| ≤ M) 
   have t3 : |c3 * n ^ 3| ≤ |c3| * M ^ 3 := by
     rw [abs_mul, abs_pow]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hb hn 3) (abs_nonneg _)
-  have tri : |c0 * m ^ 3 + c1 * m ^ 2 * n + c2 * m * n ^ 2 + c3 * n ^ 3|
-      ≤ |c0 * m ^ 3| + |c1 * m ^ 2 * n| + |c2 * m * n ^ 2| + |c3 * n ^ 3| := by
-    calc _ ≤ |c0 * m ^ 3 + c1 * m ^ 2 * n + c2 * m * n ^ 2| + |c3 * n ^ 3| := abs_add_le _ _
-      _ ≤ |c0 * m ^ 3 + c1 * m ^ 2 * n| + |c2 * m * n ^ 2| + |c3 * n ^ 3| :=
-          add_le_add_right (abs_add_le _ _) _
-      _ ≤ _ := add_le_add_right (add_le_add_right (abs_add_le _ _) _) _
-  calc _ ≤ |c0 * m ^ 3| + |c1 * m ^ 2 * n| + |c2 * m * n ^ 2| + |c3 * n ^ 3| := tri
-    _ ≤ |c0| * M ^ 3 + |c1| * M ^ 3 + |c2| * M ^ 3 + |c3| * M ^ 3 := by linarith
-    _ = _ := by ring
+  have e1 := abs_add_le (c0 * m ^ 3 + c1 * m ^ 2 * n + c2 * m * n ^ 2) (c3 * n ^ 3)
+  have e2 := abs_add_le (c0 * m ^ 3 + c1 * m ^ 2 * n) (c2 * m * n ^ 2)
+  have e3 := abs_add_le (c0 * m ^ 3) (c1 * m ^ 2 * n)
+  have e4 : (|c0| + |c1| + |c2| + |c3|) * M ^ 3
+      = |c0| * M ^ 3 + |c1| * M ^ 3 + |c2| * M ^ 3 + |c3| * M ^ 3 := by ring
+  rw [e4]
+  linarith
 
 theorem F1_bound (m n M : ℤ) (hm : |m| ≤ M) (hn : |n| ≤ M) : |F1 m n| ≤ 433 * M ^ 3 := by
   have h := cubic_bound 0 48 (-24) (-361) m n M hm hn
@@ -387,7 +385,7 @@ theorem no_two_torsion {x y : ℚ} (h : W.Nonsingular x y) : y ≠ W.negY x y :=
     have : (Dpoly m n : ℚ) = 0 := by rw [cast_Dpoly m n hn0, ← hx, hψ, mul_zero]
     exact_mod_cast this
   obtain ⟨hm49, hn4⟩ := root_bound hn hcop hD0
-  have hcell := cell_of_box (by linarith : |m| ≤ 134) (by omega) (by omega)
+  have hcell := cell_of_box (m := m) (n := n) (by linarith) (by omega) (by omega)
   rcases of_decide_eq_true hcell with hg | ⟨hD', -⟩
   · exact hg (Int.isCoprime_iff_gcd_eq_one.mp hcop)
   · exact hD' hD0
@@ -475,6 +473,6 @@ theorem torsion_eq_bot : AddCommGroup.torsion W.Point = ⊥ := by
   rw [eq_bot_iff]
   intro P hP
   rw [AddSubgroup.mem_bot]
-  exact torsion_trivial P ((AddCommGroup.mem_torsion P).mp hP)
+  exact torsion_trivial P ((AddCommGroup.mem_torsion _ P).mp hP)
 
 end TrivialTorsion
