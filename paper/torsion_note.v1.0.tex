@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{Trivial Rational Torsion for the Elliptic Curve $y^2 + xy + y = x^3 - x^2 - 6x + 12$: Reduction Modulo~$3$ and a Nagell--Lutz Search}
+\author{Benjamin Stanley Frohman\\ \small Independent Researcher, Texas, United States\\ \small ORCID 0009-0006-7068-3718}
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the rational torsion subgroup $E(\mathbb{Q})_{\mathrm{tors}}$ of the elliptic curve $E_0 : y^2 + xy + y = x^3 - x^2 - 6x + 12$ via two independent methods: local reduction modulo $p = 3$ and an exhaustive Nagell--Lutz search over divisors of the discriminant $\Delta = -2^{10} \cdot 19 \cdot 31 \cdot 269$. A short Lean~4 file encodes the discriminant identity and the modulo-$3$ point check; it has not been built by an official CI run, and no kernel certificate is claimed. We also situate the result within the broader arithmetic statistics of rational torsion subgroups over $\mathbb{Q}$.
+\end{abstract}
+
+\noindent Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under CC BY 4.0.
+
+\section{Weierstrass Normalization}
+
+Consider the elliptic curve over $\mathbb{Q}$ given in generalized Weierstrass form by
+\begin{equation}
+E_0 : y^2 + xy + y = x^3 - x^2 - 6x + 12.
+\end{equation}
+Completing the square on the left-hand side via the substitution $y \mapsto y - \frac{x + 1}{2}$ yields
+\begin{equation}
+y^2 = x^3 - \frac{3}{4}x^2 - \frac{11}{2}x + \frac{49}{4}.
+\end{equation}
+Eliminating the quadratic term via $x \mapsto x + \frac{1}{4}$ gives $y^2 = x^3 - \frac{91}{16}x + \frac{349}{32}$. Scaling $(X, Y) = (4x, 8y)$ clears denominators and produces the isomorphic integral short Weierstrass model
+\begin{equation}
+E : Y^2 = X^3 - 91X + 698.
+\end{equation}
+The discriminant of $E$ is
+\begin{equation}
+\Delta = -16\bigl(4(-91)^3 + 27(698)^2\bigr) = -162\,243\,584 = -2^{10} \cdot 19 \cdot 31 \cdot 269 \neq 0.
+\end{equation}
+Thus $E$ is non-singular over $\mathbb{Q}$ and has good reduction at all primes $p \notin \{2, 19, 31, 269\}$.
+
+\section{Main Result}
+
+\begin{theorem}
+The rational torsion subgroup of $E$ is trivial:
+\begin{equation}
+E(\mathbb{Q})_{\mathrm{tors}} = \{O\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof 1 (Good Reduction Modulo $p = 3$)]
+Since $3 \nmid \Delta$, $E$ has good reduction at $p = 3$. Reducing the defining polynomial $f(X) = X^3 - 91X + 698$ modulo $3$ gives
+\begin{equation}
+\bar{f}(X) \equiv X^3 + 2X + 2 \pmod 3.
+\end{equation}
+Evaluating $\bar{f}(X)$ across $\mathbb{F}_3 = \{0, 1, 2\}$ yields:
+\begin{align*}
+\bar{f}(0) &\equiv 2 \pmod 3, \\
+\bar{f}(1) &\equiv 1 + 2 + 2 = 5 \equiv 2 \pmod 3, \\
+\bar{f}(2) &\equiv 8 + 4 + 2 = 14 \equiv 2 \pmod 3.
+\end{align*}
+Since $2$ is a quadratic non-residue modulo $3$, there are no affine points in $E(\mathbb{F}_3)$. Including the point at infinity $O$, we have $\#E(\mathbb{F}_3) = 1$. Because $3 \nmid \#E(\mathbb{F}_3)$, the reduction map $E(\mathbb{Q})_{\mathrm{tors}} \hookrightarrow E(\mathbb{F}_3)$ is injective on all of $E(\mathbb{Q})_{\mathrm{tors}}$. Hence $\#E(\mathbb{Q})_{\mathrm{tors}} \mid 1$, which forces $E(\mathbb{Q})_{\mathrm{tors}} = \{O\}$.
+\end{proof}
+
+\begin{proof}[Proof 2 (Exhaustive Nagell--Lutz Search)]
+By the Nagell--Lutz Theorem, every non-trivial torsion point $P = (X, Y) \in E(\mathbb{Q})_{\mathrm{tors}} \setminus \{O\}$ has integer coordinates $X, Y \in \mathbb{Z}$ satisfying either $Y = 0$ (order $2$) or $Y^2 \mid \Delta$. Since $|\Delta| = 2^{10} \cdot 19 \cdot 31 \cdot 269$ and the odd prime factors appear to the first power, $Y^2 \mid \Delta$ implies $Y \mid 2^5 = 32$. Thus any torsion point with $Y \ge 0$ must have $Y \in \{0, 1, 2, 4, 8, 16, 32\}$.
+
+For each candidate $Y$, an integer point $(X, Y) \in E(\mathbb{Z})$ corresponds to an integer root $X$ of the monic cubic
+\begin{equation}
+g_Y(X) = X^3 - 91X + c_Y = 0, \qquad c_Y = 698 - Y^2.
+\end{equation}
+By the Rational Root Theorem, any integer root $X$ divides $c_Y$. For $|X| \ge 27$, we have $|X^3 - 91X| = |X|(X^2 - 91) \ge 27 \cdot 638 = 17\,226 > 698 \ge |c_Y|$, so no divisor with $|X| \ge 27$ can be a root. Evaluating $g_Y(X)$ across all remaining divisors for each $Y \in \{0, 1, 2, 4, 8, 16, 32\}$ confirms that none of the seven cubics possess an integer root. Therefore $E(\mathbb{Q})_{\mathrm{tors}} = \{O\}$.
+\end{proof}
+
+\section{Lean~4 Encoding of Two Finite Checks}
+
+The file \texttt{TorsionCertificate.lean} states the discriminant identity (\texttt{delta\_eq}) and the absence of affine points modulo~$3$ on the short Weierstrass model (\texttt{no\_points\_mod3}), both proved by \texttt{decide}. It does not encode the Nagell--Lutz search of Proof~2. It has not been built by an official CI run, so no kernel certificate is claimed here.
+
+\section{Broader Context: Density of Trivial Torsion over $\mathbb{Q}$}
+
+While the preceding sections verify $E(\mathbb{Q})_{\mathrm{tors}} = \{O\}$ for a specific curve, this behavior is generic: when elliptic curves over $\mathbb{Q}$ are ordered by naive height, $100\%$ of curves have trivial rational torsion subgroup (Duke 1997; Harron--Snowden 2017).
+
+\end{document}
