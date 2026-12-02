@@ -20,7 +20,7 @@ for Mathlib's group law on `WeierstrassCurve.Affine.Point`.
 - `TrivialTorsion/Height.lean`: the torsion theorem by naive height and duplication: a non-zero
   point always has `H(2P) > H(P)` (two explicit Bézout identities plus a kernel-checked search over
   `|m| ≤ 134`, `1 ≤ n ≤ 48`), so no non-zero point has finite order.
-- `TrivialTorsion/Semantics.lean`: DRAFT semantics lock (not yet approved by the author).
+- `TrivialTorsion/Semantics.lean`: semantics lock for Theorem 1 of the paper (version 1.1, `paper/torsion_note.tex`), approved by the author on 2 December 2026; `truth-gate.lock.json` pins the paper hashes and is checked by the Truth gate workflow (`scripts/verify_truth_gate.py --require-approved`).
 - `scripts/Axioms.lean`: `#print axioms` for every theorem; CI checks only `propext`,
   `Classical.choice`, `Quot.sound` occur.
 

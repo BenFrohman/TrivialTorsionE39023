@@ -1,0 +1,38 @@
+{
+  "repo": "BenFrohman/TrivialTorsionE39023",
+  "lock_file": "TrivialTorsion/Semantics.lean",
+  "paper": {
+    "version": "1.1",
+    "zenodo_draft": "24730553",
+    "files": {
+      "paper/torsion_note.tex": "a88504fdb7cdf608cb9d81c5aaa511345d2c2b9a9d540d98701f8fa04713175f",
+      "paper/torsion_note.pdf": "2cd6fb45917fcbd1419326f0c129b6009956a6e229b950c1857ef1a96fb20e2a"
+    }
+  },
+  "locked_statements": {
+    "Theorem 1 (Section 2)": {
+      "quotes": [
+        "The rational torsion subgroup of $E_0$ is trivial: $E_0(\\mathbb{Q})_{\\mathrm{tors}} = \\{O\\}$.",
+        "[a_1,a_2,a_3,a_4,a_6] = [1,-1,1,-6,12]"
+      ],
+      "paper_side": [
+        "TrivialTorsion.Semantics.paper_claim"
+      ],
+      "lean": [
+        "TrivialTorsion.torsion_eq_bot",
+        "TrivialTorsion.Semantics.intended_correspondence",
+        "TrivialTorsion.Semantics.paper_claim_holds"
+      ]
+    }
+  },
+  "correspondence_theorem": "TrivialTorsion.Semantics.intended_correspondence",
+  "not_claimed": [
+    "the Nagell-Lutz theorem (cited, not formalized)",
+    "injectivity of reduction on torsion (cited, not formalized)",
+    "Proofs 1 and 2 beyond their finite computations"
+  ],
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "approved": true,
+  "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
+  "approved_on": "2026-12-02"
+}

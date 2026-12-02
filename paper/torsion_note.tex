@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\sloppy
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{correction}{Correction to version 1.0}
+
+\title{Trivial Rational Torsion for the Elliptic Curve $y^2 + xy + y = x^3 - x^2 - 6x + 12$: Reduction Modulo~$3$ and a Nagell--Lutz Search}
+\author{Benjamin Stanley Frohman\\ \small Independent Researcher, Texas, United States\\ \small ORCID 0009-0006-7068-3718}
+\date{Version 1.1, 2 December 2026 (Texas)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the rational torsion subgroup of the elliptic curve $E_0 : y^2 + xy + y = x^3 - x^2 - 6x + 12$, of prime discriminant $\Delta(E_0) = -39023$: $E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}$. We give three arguments: reduction modulo $3$ and $5$, a complete Nagell--Lutz search on the integral short model $Y^2 = X^3 - 91X + 694$, and a height-duplication argument. The third argument, the point counts modulo $3$ and $5$, and the Nagell--Lutz search are formalized in Lean~4 with Mathlib; an official GitHub Actions run builds them with no \texttt{sorry} and only the standard axioms. Version~1.0 of this note printed a wrong short model and wrong point count; Section~1 lists the corrections.
+\end{abstract}
+
+\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This paper is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.24730553}{10.5281/zenodo.24730553}.
+
+\begin{correction}
+Version~1.0 stated the short model $Y^2 = X^3 - 91X + 698$ with $\Delta = -2^{10}\cdot 19\cdot 31\cdot 269$ and $\#E(\mathbb{F}_3) = 1$. That model is a different curve: it is not obtained from $E_0$ by any change of variables used there (Lean: \texttt{printed\_model\_mismatch}), and its count $\#E(\mathbb{F}_3)=1$ (Lean: \texttt{card\_affine\_mod3\_printed\_model}) is not a count for $E_0$. For $E_0$ one has $\#\tilde E_0(\mathbb{F}_3) = 7$, so Proof~1 of version~1.0 does not apply; and the Nagell--Lutz candidates of the correct model do have integer solutions, so the claim ``none of the seven cubics possess an integer root'' was false. The theorem $E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}$ itself is correct; the proofs below replace those of version~1.0.
+\end{correction}
+
+\section{Weierstrass Normalization}
+
+The curve is
+\begin{equation}
+E_0 : y^2 + xy + y = x^3 - x^2 - 6x + 12, \qquad [a_1,a_2,a_3,a_4,a_6] = [1,-1,1,-6,12].
+\end{equation}
+Its discriminant is $\Delta(E_0) = -39023$, and $39023$ is prime (Lean: \texttt{E\_}$\Delta$, \texttt{prime\_39023}). Hence $E_0$ has good reduction at every prime $p \neq 39023$. The substitution
+\begin{equation}
+X = 4x - 1, \qquad Y = 8y + 4x + 4
+\end{equation}
+satisfies the polynomial identity $Y^2 - (X^3 - 91X + 694) = 64\bigl((y^2+xy+y) - (x^3-x^2-6x+12)\bigr)$ (Lean: \texttt{short\_model\_identity}), so $E_0$ is isomorphic over $\mathbb{Q}$ to the integral short model
+\begin{equation}
+E : Y^2 = X^3 - 91X + 694,
+\end{equation}
+with $\Delta(E) = -16\bigl(4(-91)^3 + 27\cdot 694^2\bigr) = -159\,838\,208 = -2^{12}\cdot 39023$ (Lean: \texttt{short\_model\_disc}).
+
+\section{Main Result}
+
+\begin{theorem}\label{thm:main}
+The rational torsion subgroup of $E_0$ is trivial: $E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}$.
+\end{theorem}
+
+\begin{proof}[Proof 1 (good reduction modulo $3$ and $5$)]
+Counting solutions of $y^2+xy+y = x^3-x^2-6x+12$ over $\mathbb{F}_3$ and $\mathbb{F}_5$ gives $6$ and $7$ affine points (Lean: \texttt{card\_affine\_mod3}, \texttt{card\_affine\_mod5}), so $\#\tilde E_0(\mathbb{F}_3) = 7$ and $\#\tilde E_0(\mathbb{F}_5) = 8$. For a prime $p$ of good reduction, reduction modulo $p$ is injective on the torsion of order prime to $p$ (Silverman, \emph{The Arithmetic of Elliptic Curves}, Prop.~VII.3.1(b)). Let $T = E_0(\mathbb{Q})_{\mathrm{tors}}$ and let $T_\ell$ be its $\ell$-primary part. For $\ell \ne 3$, $T_\ell$ embeds in $\tilde E_0(\mathbb{F}_3)$, of order $7$; for $\ell \ne 5$, $T_\ell$ embeds in $\tilde E_0(\mathbb{F}_5)$, of order $8$. Thus $T_3$ embeds in a group of order $8$ and is trivial, $T_5$ embeds in a group of order $7$ and is trivial, and for $\ell \notin \{3,5\}$ the order of $T_\ell$ divides $\gcd(7,8) = 1$. Hence $T = \{O\}$.
+\end{proof}
+
+\begin{proof}[Proof 2 (Nagell--Lutz search on $E$)]
+By the Nagell--Lutz theorem a torsion point $P = (X,Y) \neq O$ of $E$ has $X, Y \in \mathbb{Z}$ and either $Y = 0$ or $Y^2 \mid \Delta(E) = -2^{12}\cdot 39023$. Since $39023$ is prime, $Y \in \{0, \pm1, \pm2, \pm4, \pm8, \pm16, \pm32, \pm64\}$. For $|X| \ge 20$ one has $|X^3 - 91X + 694| > 64^2$, and a finite check of $|X| \le 19$ shows that the integral points with such $Y$ are exactly
+\[
+(-6, \pm 32), \qquad (-5, \pm 32), \qquad (11, \pm 32)
+\]
+(Lean: \texttt{nl\_X\_bound}, \texttt{nl\_search\_finite}, \texttt{nagell\_lutz\_search}). None of them is torsion: the tangent slopes $\lambda = (3X^2-91)/(2Y)$ are $17/64$, $-1/4$, $17/4$, and $X(2P) = \lambda^2 - 2X$ equals $49441/4096$, $161/16$, $-63/16$ respectively, which are not integers. If $P$ were torsion then so would be $2P \neq O$ (as $Y \neq 0$), and $2P$ would be integral by Nagell--Lutz. Hence $E(\mathbb{Q})_{\mathrm{tors}} = \{O\}$.
+\end{proof}
+
+\begin{proof}[Proof 3 (naive height and duplication; formalized)]
+Write $x(P) = m/n$ in lowest terms, $n > 0$, and $H(P) = \max(|m|, n)$. There are no points of order~$2$: $2y + x + 1 = 0$ would give a rational root of $4x^3 - 3x^2 - 22x + 49$, and there is none. For $P \neq O$ the duplication formula gives $x(2P) = A/D$ with
+\[
+A = m^4 + 11m^2n^2 - 98mn^3 + 67n^4, \qquad D = 4m^3n - 3m^2n^2 - 22mn^3 + 49n^4 .
+\]
+Explicit integral cubic forms $F_1,G_1,F_2,G_2$ satisfy $F_1A + G_1D = 39023\,n^7$ and $F_2A + G_2D = 39023\,m^7$, so $\gcd(A,D) \mid 39023$ and
+\[
+n^7 \le 1848\, H(P)^3\, H(2P), \qquad |m|^7 \le 2\,406\,042\, H(P)^3\, H(2P).
+\]
+If $H(2P) \le H(P)$ these force $|m| \le 134$ and $n \le 48$, and an exhaustive kernel-checked search over that box shows $H(2P) > H(P)$ for every coprime $(m,n)$ there with $D \neq 0$. Thus $H(2P) > H(P)$ for every $P \neq O$. A torsion point $P \ne O$ has finitely many multiples, so some multiple $Q \neq O$ maximizes $H$; but $H(2Q) > H(Q)$, a contradiction. Hence every torsion point is $O$.
+\end{proof}
+
+\section{Lean~4 Formalization}
+
+The repository \url{https://github.com/BenFrohman/TrivialTorsionE39023} (Lean v4.26.0, Mathlib v4.26.0) proves, for Mathlib's group law on \texttt{WeierstrassCurve.Affine.Point} of $E_0$,
+\[
+\texttt{TrivialTorsion.torsion\_eq\_bot : AddCommGroup.torsion W.Point = \(\bot\)},
+\]
+by Proof~3, together with the facts cited above: $\Delta(E_0) = -39023$, primality of $39023$, the short-model identity and discriminant, the affine point counts modulo $3$ and $5$, the mismatch of the version-1.0 model, and the Nagell--Lutz search on $E$. The finite searches are closed by \texttt{decide +kernel}. The official GitHub Actions run 46764170875 on commit \texttt{e1ce027c8d2ae4129d47e4b325f2e0b6ace60da4} builds the library with \texttt{lake build}, finds no \texttt{declaration uses sorry} in the full build log, and reports by \texttt{\#print axioms} that all 44 theorems depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Not formalized: the Nagell--Lutz theorem and the injectivity of reduction on torsion (neither is in Mathlib), so Proofs~1 and~2 are formalized only in their finite computations; Theorem~\ref{thm:main} itself is formalized through Proof~3, which uses neither. The semantics lock \texttt{TrivialTorsion/Semantics.lean} transcribes Theorem~\ref{thm:main} directly from its English statement (the curve written from its coefficients, a torsion point read as a point with a positive multiple equal to $O$) and proves \texttt{intended\_correspondence}, its equivalence with \texttt{torsion\_eq\_bot}; the author approved this lock on 2 December 2026 (\texttt{truth-gate.lock.json}).
+
+\section{Broader Context: Density of Trivial Torsion over $\mathbb{Q}$}
+
+When elliptic curves over $\mathbb{Q}$ are ordered by naive height, $100\%$ of curves have trivial rational torsion subgroup (Duke 1997; Harron--Snowden 2017).
+
+\end{document}

@@ -7,10 +7,16 @@ import TrivialTorsion.Height
 /-!
 # TrivialTorsion.Semantics
 
-Semantics lock (Truth Gate) for the main theorem of `paper/torsion_note.v1.0.tex`.
+Semantics lock (Truth Gate) for the main theorem of the paper, version 1.1:
 
-STATUS: DRAFT. `paper_claim` below is a proposed transcription; it has not been approved by the
-author, so no lock is in force.
+* `paper/torsion_note.tex`, sha256
+  `a88504fdb7cdf608cb9d81c5aaa511345d2c2b9a9d540d98701f8fa04713175f`;
+* `paper/torsion_note.pdf`, sha256
+  `2cd6fb45917fcbd1419326f0c129b6009956a6e229b950c1857ef1a96fb20e2a`.
+
+STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
+entire plan"); see `truth-gate.lock.json`. `paper_claim` is written directly from the English of
+Section 2 and the curve of Section 1; it never mentions `formal_claim`.
 -/
 
 namespace TrivialTorsion.Semantics
@@ -24,14 +30,14 @@ def formal_claim : Prop :=
 /-- Paper statement, transcribed directly from the English. The curve is written out from its
 coefficients, and "torsion point" is read as "some positive multiple is the identity".
 
-Source: `paper/torsion_note.v1.0.tex`,
-sha256 `fefddbd0d62dcec6fc0f04415866169c831ad8d2d3e2563373ca96e4832e6d1a`, Section 2, Theorem 1:
+Source: `paper/torsion_note.tex` (version 1.1),
+sha256 `a88504fdb7cdf608cb9d81c5aaa511345d2c2b9a9d540d98701f8fa04713175f`, Section 2, Theorem 1:
 
-> "The rational torsion subgroup of \(E\) is trivial:
-> \(E(\mathbb{Q})_{\mathrm{tors}} = \{O\}\)."
+> "The rational torsion subgroup of \(E_0\) is trivial:
+> \(E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}\)."
 
-where `E` is, by Section 1, the curve `E₀ : y² + xy + y = x³ − x² − 6x + 12` over `ℚ` (and the
-short model is asserted isomorphic to it). -/
+where, by Section 1, `E₀ : y² + xy + y = x³ − x² − 6x + 12` over `ℚ`, with
+`[a₁,a₂,a₃,a₄,a₆] = [1,−1,1,−6,12]`. -/
 def paper_claim : Prop :=
   ∀ P : ({ a₁ := 1, a₂ := -1, a₃ := 1, a₄ := -6, a₆ := 12 } : WeierstrassCurve ℚ).toAffine.Point,
     (∃ k : ℕ, 0 < k ∧ k • P = 0) → P = 0
