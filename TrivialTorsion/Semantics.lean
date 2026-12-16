@@ -14,8 +14,7 @@ Semantics lock (Truth Gate) for the main theorem of the paper, version 1.2:
 * `paper/torsion_note.pdf`, sha256
   `934a46b3a4b7c81752cae539b647ff0fdbd63943642ce22923fe8573ab6b4adc`.
 
-STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
-entire plan"); see `truth-gate.lock.json`. `paper_claim` is written directly from the English of
+STATUS: LOCKED (2026-12-02); see `truth-gate.lock.json`. `paper_claim` is written directly from the English of
 Section 2 and the curve of Section 1; it never mentions `formal_claim`.
 -/
 
