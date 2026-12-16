@@ -32,11 +32,11 @@
     "Proofs 1 and 2 beyond their finite computations"
   ],
   "toolchain": "leanprover/lean4:v4.26.0",
-  "approved": true,
-  "approved_by": "Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: 'Yes approve for your entire plan')",
-  "approved_on": "2026-12-02",
+  "locked": true,
+  "locked_by": "Benjamin Stanley Frohman",
+  "locked_on": "2026-12-02",
   "repin": {
-    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
+    "status": "RE-PINNED UNDER STANDING RULE OF 2026-12-15",
     "date": "2026-12-16",
     "scope": "Paper provenance only: paper tex/pdf sha256, paper version and Zenodo record id. No locked quote, paper_claim, statement or theorem changed.",
     "previous": {
@@ -54,7 +54,6 @@
         "paper/torsion_note.tex": "67a0ee84ae924c14badfc3420fd3cf388f6390536d1b62184aeaa9136933de33",
         "paper/torsion_note.pdf": "934a46b3a4b7c81752cae539b647ff0fdbd63943642ce22923fe8573ab6b4adc"
       }
-    },
-    "note": "Re-pin of the lock to the corrected new-version paper (date, DOI, version label and removal of author-approval wording only). Recorded under the standing rule of 2026-12-15. The earlier transcription approval fields are unchanged."
+    }
   }
 }
