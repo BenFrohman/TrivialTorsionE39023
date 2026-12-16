@@ -10,9 +10,9 @@ import TrivialTorsion.Height
 Semantics lock (Truth Gate) for the main theorem of the paper, version 1.2:
 
 * `paper/torsion_note.tex`, sha256
-  `d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c`;
+  `67a0ee84ae924c14badfc3420fd3cf388f6390536d1b62184aeaa9136933de33`;
 * `paper/torsion_note.pdf`, sha256
-  `dd14115dc20b375f93dc0451131f48b499b68a399bd6c39eb0c86b13e36a5188`.
+  `934a46b3a4b7c81752cae539b647ff0fdbd63943642ce22923fe8573ab6b4adc`.
 
 STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
 entire plan"); see `truth-gate.lock.json`. `paper_claim` is written directly from the English of
@@ -31,7 +31,7 @@ def formal_claim : Prop :=
 coefficients, and "torsion point" is read as "some positive multiple is the identity".
 
 Source: `paper/torsion_note.tex` (version 1.2),
-sha256 `d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c`, Section 2, Theorem 1:
+sha256 `67a0ee84ae924c14badfc3420fd3cf388f6390536d1b62184aeaa9136933de33`, Section 2, Theorem 1:
 
 > "The rational torsion subgroup of \(E_0\) is trivial:
 > \(E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}\)."
