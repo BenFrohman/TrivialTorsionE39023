@@ -7,12 +7,12 @@ import TrivialTorsion.Height
 /-!
 # TrivialTorsion.Semantics
 
-Semantics lock (Truth Gate) for the main theorem of the paper, version 1.1:
+Semantics lock (Truth Gate) for the main theorem of the paper, version 1.2:
 
 * `paper/torsion_note.tex`, sha256
-  `a88504fdb7cdf608cb9d81c5aaa511345d2c2b9a9d540d98701f8fa04713175f`;
+  `d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c`;
 * `paper/torsion_note.pdf`, sha256
-  `2cd6fb45917fcbd1419326f0c129b6009956a6e229b950c1857ef1a96fb20e2a`.
+  `dd14115dc20b375f93dc0451131f48b499b68a399bd6c39eb0c86b13e36a5188`.
 
 STATUS: APPROVED by Benjamin Stanley Frohman (chat 2026-12-02 03:15 CT: "Yes approve for your
 entire plan"); see `truth-gate.lock.json`. `paper_claim` is written directly from the English of
@@ -30,8 +30,8 @@ def formal_claim : Prop :=
 /-- Paper statement, transcribed directly from the English. The curve is written out from its
 coefficients, and "torsion point" is read as "some positive multiple is the identity".
 
-Source: `paper/torsion_note.tex` (version 1.1),
-sha256 `a88504fdb7cdf608cb9d81c5aaa511345d2c2b9a9d540d98701f8fa04713175f`, Section 2, Theorem 1:
+Source: `paper/torsion_note.tex` (version 1.2),
+sha256 `d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c`, Section 2, Theorem 1:
 
 > "The rational torsion subgroup of \(E_0\) is trivial:
 > \(E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}\)."

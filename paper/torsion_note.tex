@@ -16,7 +16,7 @@
 
 \title{Trivial Rational Torsion for the Elliptic Curve $y^2 + xy + y = x^3 - x^2 - 6x + 12$: Reduction Modulo~$3$ and a Nagell--Lutz Search}
 \author{Benjamin Stanley Frohman\\ \small Independent Researcher, Texas, United States\\ \small ORCID 0009-0006-7068-3718}
-\date{Version 1.1, 2 December 2026 (Texas)}
+\date{Version 1.2, December 16, 2026 (Texas)}
 
 \begin{document}
 \maketitle
@@ -25,7 +25,7 @@
 We determine the rational torsion subgroup of the elliptic curve $E_0 : y^2 + xy + y = x^3 - x^2 - 6x + 12$, of prime discriminant $\Delta(E_0) = -39023$: $E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}$. We give three arguments: reduction modulo $3$ and $5$, a complete Nagell--Lutz search on the integral short model $Y^2 = X^3 - 91X + 694$, and a height-duplication argument. The third argument, the point counts modulo $3$ and $5$, and the Nagell--Lutz search are formalized in Lean~4 with Mathlib; an official GitHub Actions run builds them with no \texttt{sorry} and only the standard axioms. Version~1.0 of this note printed a wrong short model and wrong point count; Section~1 lists the corrections.
 \end{abstract}
 
-\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This paper is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.24730553}{10.5281/zenodo.24730553}.
+\noindent Copyright (c) 2026 Benjamin Stanley Frohman. This paper is licensed under CC BY 4.0; the Lean code is licensed under the Apache License 2.0. DOI \href{https://doi.org/10.5281/zenodo.25296381}{10.5281/zenodo.25296381}.
 
 \begin{correction}
 Version~1.0 stated the short model $Y^2 = X^3 - 91X + 698$ with $\Delta = -2^{10}\cdot 19\cdot 31\cdot 269$ and $\#E(\mathbb{F}_3) = 1$. That model is a different curve: it is not obtained from $E_0$ by any change of variables used there (Lean: \texttt{printed\_model\_mismatch}), and its count $\#E(\mathbb{F}_3)=1$ (Lean: \texttt{card\_affine\_mod3\_printed\_model}) is not a count for $E_0$. For $E_0$ one has $\#\tilde E_0(\mathbb{F}_3) = 7$, so Proof~1 of version~1.0 does not apply; and the Nagell--Lutz candidates of the correct model do have integer solutions, so the claim ``none of the seven cubics possess an integer root'' was false. The theorem $E_0(\mathbb{Q})_{\mathrm{tors}} = \{O\}$ itself is correct; the proofs below replace those of version~1.0.
@@ -85,7 +85,7 @@ The repository \url{https://github.com/BenFrohman/TrivialTorsionE39023} (Lean v4
 \]
 by Proof~3, together with the facts cited above: $\Delta(E_0) = -39023$, primality of $39023$, the short-model identity and discriminant, the affine point counts modulo $3$ and $5$, the mismatch of the version-1.0 model, and the Nagell--Lutz search on $E$. The finite searches are closed by \texttt{decide +kernel}. The official GitHub Actions run 46764170875 on commit \texttt{e1ce027c8d2ae4129d47e4b325f2e0b6ace60da4} builds the library with \texttt{lake build}, finds no \texttt{declaration uses sorry} in the full build log, and reports by \texttt{\#print axioms} that all 44 theorems depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-Not formalized: the Nagell--Lutz theorem and the injectivity of reduction on torsion (neither is in Mathlib), so Proofs~1 and~2 are formalized only in their finite computations; Theorem~\ref{thm:main} itself is formalized through Proof~3, which uses neither. The semantics lock \texttt{TrivialTorsion/Semantics.lean} transcribes Theorem~\ref{thm:main} directly from its English statement (the curve written from its coefficients, a torsion point read as a point with a positive multiple equal to $O$) and proves \texttt{intended\_correspondence}, its equivalence with \texttt{torsion\_eq\_bot}; the author approved this lock on 2 December 2026 (\texttt{truth-gate.lock.json}).
+Not formalized: the Nagell--Lutz theorem and the injectivity of reduction on torsion (neither is in Mathlib), so Proofs~1 and~2 are formalized only in their finite computations; Theorem~\ref{thm:main} itself is formalized through Proof~3, which uses neither. The semantics lock \texttt{TrivialTorsion/Semantics.lean} transcribes Theorem~\ref{thm:main} directly from its English statement (the curve written from its coefficients, a torsion point read as a point with a positive multiple equal to $O$) and proves \texttt{intended\_correspondence}, its equivalence with \texttt{torsion\_eq\_bot} (\texttt{truth-gate.lock.json}).
 
 \section{Broader Context: Density of Trivial Torsion over $\mathbb{Q}$}
 
