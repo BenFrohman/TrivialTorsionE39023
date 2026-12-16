@@ -5,8 +5,8 @@
     "version": "1.2",
     "zenodo_draft": "25296381",
     "files": {
-      "paper/torsion_note.tex": "d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c",
-      "paper/torsion_note.pdf": "dd14115dc20b375f93dc0451131f48b499b68a399bd6c39eb0c86b13e36a5188"
+      "paper/torsion_note.tex": "67a0ee84ae924c14badfc3420fd3cf388f6390536d1b62184aeaa9136933de33",
+      "paper/torsion_note.pdf": "934a46b3a4b7c81752cae539b647ff0fdbd63943642ce22923fe8573ab6b4adc"
     }
   },
   "locked_statements": {
@@ -51,8 +51,8 @@
       "version": "1.2",
       "zenodo_record": "25296381",
       "files": {
-        "paper/torsion_note.tex": "d05288ac49fbd93e223786a75f9f89e6514567a11dc76532161aa3797325322c",
-        "paper/torsion_note.pdf": "dd14115dc20b375f93dc0451131f48b499b68a399bd6c39eb0c86b13e36a5188"
+        "paper/torsion_note.tex": "67a0ee84ae924c14badfc3420fd3cf388f6390536d1b62184aeaa9136933de33",
+        "paper/torsion_note.pdf": "934a46b3a4b7c81752cae539b647ff0fdbd63943642ce22923fe8573ab6b4adc"
       }
     },
     "note": "Re-pin of the lock to the corrected new-version paper (date, DOI, version label and removal of author-approval wording only). Recorded under the standing rule of 2026-12-15. The earlier transcription approval fields are unchanged."
