@@ -17,7 +17,7 @@ MEMLOG=cert-out/lean4lean-memory.txt
 ) &
 MEM_SAMPLER=$!
 mem_summary() {
-  kill "$MEM_SAMPLER" 2>/dev/null || true
+  if [ -n "$MEM_SAMPLER" ]; then kill "$MEM_SAMPLER" 2>/dev/null; fi
   if [ -s "$MEMLOG" ]; then
     echo "memory log: samples=$(grep -c . "$MEMLOG") lowest MemAvailable_kB=$(awk '{split($2,a,"="); if (m=="" || a[2]<m) m=a[2]} END{print m}' "$MEMLOG") peak lean4lean_rss_kB=$(awk '{split($3,a,"="); if (a[2]>m) m=a[2]} END{print m+0}' "$MEMLOG")" | tee -a "$LOG"
   fi
